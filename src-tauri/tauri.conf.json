@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Prayer Times",
+  "version": "2.0.0",
+  "identifier": "com.prayertimes.rust",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:8080"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Prayer Times 2.0.0",
+        "width": 1440,
+        "height": 920,
+        "minWidth": 980,
+        "minHeight": 680,
+        "center": true,
+        "resizable": true,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.open-meteo.com https://air-quality-api.open-meteo.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "Salman Reza Amit",
+    "category": "Utility",
+    "shortDescription": "Offline prayer times, tracker, Qur'an and live DE442S astrolabe in Rust.",
+    "longDescription": "Prayer Times 2.0.0 is a complete Rust rewrite of Prayer Times 5.7.1. It keeps the prayer engine, 12 calculation methods, 5 Asr schools, high-latitude rules, Hijri crescent prediction, weekly tracker, daily reflections, offline Qur'an translation, astronomy, weather and reminders, and adds a live astrolabe built from the bundled JPL DE442S ephemeris.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

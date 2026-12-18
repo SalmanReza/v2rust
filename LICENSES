@@ -1,0 +1,101 @@
+Prayer Times v2.0.0 (Rust Edition) — third-party texts, data and fonts
+======================================================================
+
+This file summarises the bundled works. Full licence texts sit next to the
+files they cover. The notices were carried over from Prayer Times 5.7.1.
+In this Rust edition the UI assets live under crates/ui/assets/ (data, fonts)
+and the DE442S kernel lives in kernel-part1/ and kernel-part2/.
+
+Qur'an (src/quran/)
+-------------------
+- Section (ruku') and juz' boundaries: Tanzil Quran Metadata,
+  https://tanzil.net. Licence: Creative Commons Attribution 3.0 (CC BY 3.0).
+  Attribution required. The 556 ruku' sections are split into reading
+  passages at build time (scripts/build-passages.mjs). See src/quran/LICENSES.txt.
+  No Arabic text is bundled from v3.0.2.
+
+- English translation: Saheeh International.
+  Copyright remains with the translators and publishers. Included with
+  attribution, as the preferred English text for this free app. It is not
+  claimed to be under an open licence.
+
+- Bangla translation: Muhiuddin Khan.
+  Copyright remains with the translator and publishers. Included with
+  attribution. It is not claimed to be under an open licence.
+
+See also the `sources` field in src/quran/data.json.
+
+English fonts (src/fonts/latin/) — SIL Open Font License 1.1
+------------------------------------------------------------
+Inter, Manrope, Outfit, Plus Jakarta Sans, Fraunces (v3.0.1);
+Lato, Nunito, Source Sans 3, IBM Plex Sans, Lora (v3.0.4, Google Fonts Latin
+subsets, unmodified).
+OFL files: OFL-Inter.txt, OFL-manrope.txt, OFL-outfit.txt,
+OFL-plus-jakarta-sans.txt, OFL-fraunces.txt, OFL-lato.txt, OFL-nunito.txt,
+OFL-source-sans-3.txt, OFL-ibm-plex-sans.txt, OFL-lora.txt.
+
+Bangla fonts added in v3.0.1 (src/fonts/bn-new/)
+------------------------------------------------
+- Kalpurush — SIL Open Font License 1.0 (OFL-Kalpurush.txt)
+- Siyam Rupali — GNU GPL (see GPL-2.0.txt). Mere aggregation with
+  this app; the GPL applies to the font itself.
+- SolaimanLipi — SIL Open Font License 1.0 (OFL-SolaimanLipi.txt)
+  Substitute for Li Ador Noirrit. Re-checked for v3.0.2: Lipighor's font
+  licence and EULA (https://lipighor.com/EULA.html) forbid distributing the
+  font in any medium, so it cannot be bundled.
+- Bornomala — SIL Open Font License 1.0 (OFL-Bornomala.txt), v3.0.2.
+  Copyright © Codepotro; designer Jayed Ahsan Saad. Unmodified
+  Bornomala-Regular.woff2 v1.003 from the publisher's own web-font host
+  (https://webfonts.codepotro.com/bornomala/); the font's name table states
+  OFL 1.0. It replaces Lohit Bengali, the v3.0.1 stand-in.
+- AdorshoLipi — GNU GPL (see GPL-2.0.txt). Mere aggregation.
+  Substitute for Noto Sans Bengali UI, which is not a distinct
+  redistributable family (Noto Sans Bengali is already in the app).
+
+Earlier bundled UI fonts remain under the SIL Open Font License 1.1
+(src/fonts/ui/OFL-*.txt): Hind Siliguri, Noto Sans Bengali, Noto Serif
+Bengali, Anek Bangla, Tiro Bangla.
+
+Moon sighting, sun and moon positions and time zone (v3.0.6)
+-----------------------------------------------------------
+- moon-sighting 1.2.0 by Aric Camarata — MIT licence. Offline copy in
+  src/vendor/moon-sighting.js (telemetry, kernel download and file access
+  removed; no maths changed). Used for the Hijri date (Odeh crescent
+  criterion) and the sun and moon positions.
+- JPL DE442S planetary ephemeris (NASA Jet Propulsion Laboratory, published
+  by NAIF), unmodified, so it works offline. Since v3.0.8 the file is stored
+  as two byte-exact halves (kernel-part1/de442s.bsp.001 and
+  kernel-part2/de442s.bsp.002) that the app joins and checks by SHA-256.
+  The app loads copies of these folders as kernel-part1/ and kernel-part2/
+  in its built web assets.
+- Sun disc: NASA Solar Dynamics Observatory, Helioseismic and Magnetic
+  Imager continuum, 4096 pixels (public domain). Moon disc: NASA Scientific
+  Visualization Studio lunar colour map from the Lunar Reconnaissance Orbiter,
+  the 4096-pixel map projected to the near side (public domain). Both are in
+  public/sky/ and are drawn as spheres: the sun with limb darkening, the moon
+  lit by the sun, at the angular size of the sky. An engraved ring sits inside
+  each limb.
+- Mercury map: NASA / Johns Hopkins University Applied Physics Laboratory /
+  Carnegie Institution of Washington, MESSENGER MDIS global mosaic (public
+  domain), public/sky/mercury.png, sampled as a sphere.
+- Jupiter map: NASA / JPL / Space Science Institute, Cassini cylindrical map
+  PIA07782 (public domain), public/sky/jupiter-globe.png, sampled as a sphere.
+  Venus, Mars and Saturn remain the NASA disc photographs already in
+  public/sky/. Venus shows no surface to the eye, so the radar map is not
+  substituted. Saturn keeps the Cassini frame so the rings stay.
+- @photostructure/tz-lookup 11.8.0 — CC0 1.0 (public domain dedication).
+  Offline copy in src/vendor/tz-lookup.js; finds the time zone of the saved
+  location for the reading day.
+Full licence texts: src/vendor/LICENSES-v3.0.6.txt.
+
+Town and city names (v3.0.10)
+-----------------------------
+- GeoNames (https://www.geonames.org/), cities1000 (places with about
+  1,000 people or more, plus capitals), downloaded for v3.0.10. Licensed
+  under Creative Commons Attribution 4.0 (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/). The list is stored in two
+  parts (crates/ui/assets/data/towns-part1.tsv and towns-part2.tsv), joined and
+  checksummed in the app, and used offline to show the nearest town under
+  the saved coordinates and to look up a city and country entered in
+  Settings. Columns kept: name, latitude, longitude, country code, time
+  zone, population.
